@@ -1,0 +1,8 @@
+[
+  {"mail": "inbox/01-dentist.txt", "done": false},
+  {"mail": "inbox/02-meeting.txt", "done": false},
+  {"mail": "inbox/03-coffee.txt", "done": false},
+  {"mail": "inbox/04-bill.txt", "done": false},
+  {"mail": "inbox/05-newsletter.txt", "done": false},
+  {"mail": "inbox/06-move.txt", "done": false}
+]

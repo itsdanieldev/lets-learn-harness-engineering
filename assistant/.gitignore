@@ -1,0 +1,8 @@
+__pycache__/
+runs/
+originals/
+.seen
+*.html
+.env
+*.ics
+*.log

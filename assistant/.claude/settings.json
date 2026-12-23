@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": ["Bash(python3 check.py)", "Bash(python3 schedule.py *)", "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)"],
+    "deny": ["Read(./.env)", "Bash(git push *)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/json_ok.py\"" }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/gate.py\"", "timeout": 30 }]
+      }
+    ]
+  }
+}

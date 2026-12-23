@@ -1,0 +1,22 @@
+[
+  {
+    "mail": "inbox/m001.txt",
+    "done": false
+  },
+  {
+    "mail": "inbox/m002.txt",
+    "done": false
+  },
+  {
+    "mail": "inbox/m003.txt",
+    "done": false
+  },
+  {
+    "mail": "inbox/m004.txt",
+    "done": false
+  },
+  {
+    "mail": "inbox/m005.txt",
+    "done": false
+  }
+]

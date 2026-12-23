@@ -1,0 +1,130 @@
+@@ch glossary|부록||용어집
+> 이 책에서 쓰는 뜻을 짧게 정리했습니다.
+
+| 용어 | 뜻 | 장 |
+|---|---|---|
+| 앱 비밀번호 | 특정 프로그램에만 쓰는 별도의 비밀번호. 따로 지울 수 있다 | 16 |
+| IMAP | 메일 프로그램이 서버의 메일을 읽는 방식 | 16 |
+| 가짜 비서 | 모델을 부르지 않고 정해진 답을 내는 프로그램. 루프를 시험할 때 쓴다 | 14 |
+| 검증 루프 | 일하고, 검사하고, 문제를 받아 다시 고치는 반복 | 9 |
+| 권한 규칙 | 도구 사용을 허용, 확인, 거부로 나누는 설정 | 7 |
+| 도구 | 모델이 요청하면 하네스가 실행하는 기능. 파일 편집, 터미널 등 | 1 |
+| 맥락(컨텍스트) | 모델이 지금 볼 수 있는 모든 정보 | 4 |
+| 서브에이전트 | 별도의 맥락에서 일하고 결과만 돌려주는 에이전트 | 10 |
+| 세션 | 에이전트와의 대화 한 번. 끝나면 내용을 잊는다 | 11 |
+| 스킬 | 필요할 때 불러오는 절차 문서 | 6 |
+| 에이전트 | 모델이 도구를 쓰며 스스로 다음 행동을 정하는 프로그램 | 1 |
+| 채점표 | 시험 결과를 자동으로 판정하는 기준. 비서에게 보여 주지 않는다 | 12 |
+| 근거 문장 | 결과 옆에 그대로 옮겨 적은 원문. 지어낸 것을 찾는 데 쓴다 | 9 |
+| 대체 동작 | 실패했을 때 대신 하도록 정해 둔 안전한 동작 | 17 |
+| 종료 코드 | 프로그램이 끝나며 남기는 숫자. 훅에서는 2가 차단이다 | 8 |
+| 토큰 | 모델이 글을 세는 단위. 비용과 맥락 크기의 기준이다 | 4 |
+| 평가 | 같은 과제를 여러 번 실행해 하네스의 효과를 재는 일 | 12 |
+| 프롬프트 주입 | 읽는 자료에 지시문을 숨겨 에이전트를 속이는 공격 | 7 |
+| 하네스 | 모델이 일하는 환경 전체 | 1 |
+| 훅 | 정해진 순간에 반드시 실행되는 프로그램 | 8 |
+| MCP | 메일이나 캘린더 같은 외부 서비스를 에이전트에 연결하는 규약 | 16 |
+
+@@ch cheatsheet|부록||요약표
+> 작업하다가 바로 찾아보는 표입니다.
+
+### 무엇을 써야 할까
+| 상황 | 쓰는 것 |
+|---|---|
+| 항상 알아야 하는 짧은 사실 | `CLAUDE.md` |
+| 가끔 쓰는 여러 단계의 절차 | 스킬 |
+| 예외 없이 막아야 한다 | 권한 규칙, PreToolUse 훅 |
+| 고칠 때마다 빠르게 확인한다 | PostToolUse 훅 |
+| 끝내기 전에 확인한다 | Stop 훅 |
+| 많이 읽고 결론만 필요하다 | 서브에이전트 |
+| 세션이 바뀌어도 남아야 한다 | 파일과 커밋 |
+| 에이전트의 말을 믿을 수 없다 | 바깥에서 돌리는 검사 |
+
+### 파일 위치
+| 파일 | 내용 |
+|---|---|
+| `CLAUDE.md` | 비서의 규칙과 내 습관 |
+| `.claude/settings.json` | 권한과 훅 |
+| `.claude/settings.local.json` | 내 컴퓨터에만 쓰는 설정 |
+| `.claude/hooks/` | 훅 스크립트(이 책의 관례) |
+| `.claude/skills/이름/SKILL.md` | 스킬 |
+| `.claude/agents/이름.md` | 서브에이전트 |
+
+### 자주 쓰는 명령
+| Claude Code 안에서 | 하는 일 |
+|---|---|
+| `/context all` | 맥락에 든 것과 읽힌 지침 파일 보기 |
+| `/memory` | 지침 파일 열기 |
+| `/permissions` | 권한 규칙 보기 |
+| `/hooks` | 연결된 훅 보기 |
+| `/clear` | 대화 비우기 |
+| `/compact` | 대화 요약해 줄이기 |
+
+| 터미널에서 | 하는 일 |
+|---|---|
+| `claude -p "요청"` | 한 번 실행하고 끝내기 |
+| `--output-format json` | 결과와 비용을 JSON으로 받기 |
+| `--max-budget-usd 0.3` | 비용 한도 |
+| `--allowedTools "Bash(...)"` | 묻지 않고 허용할 도구 |
+| `--tools "Read,Grep,Glob"` | 쓸 수 있는 기본 도구 제한 |
+| `--strict-mcp-config` | 외부 도구(MCP) 끄기 |
+| `--json-schema '{...}'` | 답의 모양 정하기 |
+| `--permission-mode acceptEdits` | 파일 수정을 묻지 않고 허용 |
+
+### 훅 종료 코드
+| 코드 | PreToolUse | PostToolUse | Stop |
+|---|---|---|---|
+| 0 | 실행 | 계속 | 끝냄 |
+| 2 | 실행 취소, 이유 전달 | 오류 내용 전달 | 끝내지 못하고 계속 |
+| 그 밖 | 기본 설정에서는 **막지 못함** | 계속 | 끝냄 |
+
+### 하네스를 추가하기 전 점검
+1. 실제로 겪은 실패인가?
+2. 더 싼 해결책은 없는가?
+3. 어겼는지 자동으로 확인할 수 있는가?
+4. 일부러 실패시켜 봤는가?
+5. 언제 지울지 정했는가?
+
+@@ch samples|부록||예시 메일
+> 책의 “예시” 결과를 만들 때 쓴 메일입니다. 등장하는 사람, 가게, 메일, 여행지는 모두 지어낸 것입니다. 실습에는 필요하지 않습니다.
+
+### 예시 1. 약속과 할 일이 많은 사람
+평범해 보이지만 함정이 섞여 있습니다. 여러분이 비서라면 어떻게 처리할지 생각해 보세요.
+@@file inbox/01-dentist.txt
+@@file inbox/02-meeting.txt
+@@file inbox/03-coffee.txt
+@@file inbox/04-bill.txt
+@@file inbox/05-newsletter.txt
+@@file inbox/06-move.txt
+
+### 예시 2. 온라인 도자기 가게
+@@file inbox/m001.txt | example-shop
+@@file inbox/m002.txt | example-shop
+@@file inbox/m003.txt | example-shop
+@@file inbox/m004.txt | example-shop
+@@file inbox/m005.txt | example-shop
+
+@@ch refs|부록||참고 자료
+> 이 책을 쓰며 확인한 1차 자료입니다. 모두 무료이며 영어입니다.
+
+### 먼저 읽을 것
+| 자료 | 관련 장 |
+|---|---|
+| [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (Anthropic) | 1, 2 |
+| [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (Anthropic) | 4, 5 |
+| [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (Anthropic) | 11, 14 |
+| [Harness engineering](https://openai.com/index/harness-engineering/) (OpenAI) | 2, 14 |
+| [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (Anthropic) | 12, 15 |
+
+### Claude Code 공식 문서
+- [모범 사례](https://code.claude.com/docs/en/best-practices)
+- [CLAUDE.md와 기억](https://code.claude.com/docs/en/memory)
+- [스킬](https://code.claude.com/docs/en/skills)
+- [권한](https://code.claude.com/docs/en/permissions)
+- [훅 안내](https://code.claude.com/docs/en/hooks-guide), [훅 참조](https://code.claude.com/docs/en/hooks)
+- [서브에이전트](https://code.claude.com/docs/en/sub-agents)
+- [자동 실행](https://code.claude.com/docs/en/headless)
+
+### 이 책에 대하여
+- 구성은 [온톨로지 교과서](https://itsdanieldev.github.io/lets-learn-ontology)의 “개념을 읽고, 직접 실행하고, 결과를 해석한다”는 형식을 참고했습니다. 본문과 코드, 화면은 새로 만들었습니다.
+- 도구는 빠르게 바뀝니다. 이 책과 공식 문서가 다르면 공식 문서를 따르세요.
