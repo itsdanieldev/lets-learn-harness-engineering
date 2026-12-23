@@ -47,7 +47,7 @@ def inline(text):
 def codebox(code, label, lang="", note="", out=False):
     copy = "" if out else '<button class="copy" type="button">복사</button>'
     note = f'<span class="note-text">{inline(note)}</span>' if note else ""
-    kind = "출력" if out else "입력"
+    kind = "화면" if out else "입력"
     return (f'<div class="code{" out" if out else ""}"><div class="code-head"><span class="tag">{kind}</span>'
             f'<span class="where">{inline(label)}</span>{note}{copy}</div>'
             f'<pre tabindex="0"><code>{highlight(code, lang)}</code></pre></div>')
@@ -81,6 +81,7 @@ class Page:
                 out.append(f'<div class="code"><pre tabindex="0"><code>{highlight(chr(10).join(lines[i + 1:end]), line[3:])}</code></pre></div>')
                 i = end + 1
             elif line.startswith("### "):
+                self.step = 0
                 out.append(self.heading(line[4:]))
                 i += 1
             elif line.startswith("> "):
@@ -116,11 +117,43 @@ class Page:
                 out.append(f"<p>{inline(' '.join(para))}</p>")
         return out
 
+    def step_blocks(self, lines):
+        """단계 안에서 쓰는 짧은 표기: `$ ` 터미널 명령, `» ` Claude에게 할 말, ~~~ 화면에 나오는 글"""
+        out, i = [], 0
+        while i < len(lines):
+            for mark, label in (("$ ", "터미널에 붙여 넣기"), ("» ", "Claude Code에 붙여 넣기")):
+                if lines[i].startswith(mark):
+                    end = i
+                    while end < len(lines) and lines[end].startswith(mark):
+                        end += 1
+                    out.append(codebox("\n".join(line[2:] for line in lines[i:end]), label))
+                    i = end
+                    break
+            else:
+                if lines[i].startswith("~~~"):
+                    end = lines.index("~~~", i + 1)
+                    out.append(codebox("\n".join(lines[i + 1:end]), lines[i][3:].strip() or "이렇게 나옵니다",
+                                       out=not lines[i].startswith("~~~ 붙여 넣을")))
+                    i = end + 1
+                else:
+                    end = i + 1
+                    if not re.match(r"@@(note|warn|in|quiz)", lines[i]):
+                        while end < len(lines) and not re.match(r"(\$ |» |~~~|@@)", lines[end]):
+                            end += 1
+                    else:
+                        end = lines.index("@@end", i) + 1
+                    out += self.blocks(lines[i:end])
+                    i = end
+        return out
+
     def directive(self, lines, i, out):
         name, _, arg = lines[i][2:].partition(" ")
         if name == "lab":
             self.lab = True
-            out.append(f'<div class="lab-head" id="{self.id}-lab"><h2>실습</h2><p>직접 실행하며 확인하기</p></div>')
+            out.append(f'<div class="lab-head" id="{self.id}-lab"><h2>실습</h2><p>번호 순서대로 따라 하세요. 코드 상자의 복사 단추를 누르고 붙여 넣으면 됩니다.</p></div>')
+            if self.num:
+                out.append('<div class="ready"><strong>시작하기 전에</strong> 터미널을 열고 실습 폴더로 이동합니다. 두 번째 줄은 어디까지 했는지 보여 줍니다.'
+                           + codebox("cd ~/my-assistant\npython3 lab.py", "터미널에 붙여 넣기") + "</div>")
             return i + 1
         if name == "flow":
             steps = "".join(f"<li>{inline(s)}</li>" for s in arg.split("|"))
@@ -139,13 +172,38 @@ class Page:
             data = base64.b64encode((SRC / "img" / f"{image}.jpg").read_bytes()).decode()
             out.append(f'<figure class="shot"><img src="data:image/jpeg;base64,{data}" alt="{esc(caption)}"><figcaption>{inline(caption)}</figcaption></figure>')
             return i + 1
+        if name == "goal":
+            out.append(f'<p class="goal">{inline(arg)}</p>')
+            return i + 1
+        if name == "ok":
+            out.append(f'<p class="ok"><strong>성공 확인</strong>{inline(arg)}</p>')
+            return i + 1
+        if name == "code":
+            path, _, folder = arg.partition(" | ")
+            text = (ROOT / (folder or "assistant") / path).read_text(encoding="utf-8").rstrip()
+            out.append(f'<details class="src"><summary>코드 보기: <code>{esc(path)}</code></summary>{codebox(text, f"`{path}`", LANGS.get(Path(path).suffix, ""))}</details>')
+            return i + 1
         if name == "file":
             path, _, folder = arg.partition(" | ")
             base = ROOT / (folder or "assistant")
             out.append(codebox((base / path).read_text(encoding="utf-8").rstrip(), f"`{path}`", LANGS.get(Path(path).suffix, "")))
             return i + 1
-        end = lines.index("@@end", i + 1)
+        end = lines.index("@@/" if name == "step" else "@@end", i + 1)
         body = lines[i + 1:end]
+        if name == "step":
+            place, _, title = (x.strip() for x in arg.partition("|"))
+            kind = {"터미널": "term", "Claude Code": "ai"}.get(place, "etc")
+            self.step += 1
+            out.append(f'<div class="step"><div class="step-head"><span class="num">{self.step}</span><strong>{inline(title)}</strong>'
+                       f'<span class="place {kind}">{esc(place)}</span></div><div class="step-body">{"".join(self.step_blocks(body))}</div></div>')
+            return end + 1
+        if name == "why":
+            out.append(f'<details class="fix"><summary>왜 그럴까요?</summary><div>{"".join(self.blocks(body))}</div></details>')
+            return end + 1
+        if name == "fix":
+            rows = "".join(f"<dt>{inline(a.strip())}</dt><dd>{inline(b.strip())}</dd>" for a, b in (line.split("::") for line in body if line.strip()))
+            out.append(f'<details class="fix"><summary>안 될 때 보세요</summary><dl>{rows}</dl></details>')
+            return end + 1
         if name == "in":
             parts, current = [], []
             label, _, note = (s.strip() for s in arg.partition("|"))
@@ -209,6 +267,12 @@ def zipped(name):
                 skip = path.suffix == ".html" or {"__pycache__", "runs", ".git", ".DS_Store", ".seen"} & set(relative.parts)
                 if path.is_file() and wanted and not skip:
                     files[f"{folder}/{relative.as_posix()}"] = path.read_bytes()
+    if name == "my-assistant":
+        files["my-assistant/parts.zip"] = packed(chapter_files())
+    return {"name": f"{name}.zip", "data": base64.b64encode(packed(files)).decode()}
+
+
+def packed(files):
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         for target, content in sorted(files.items()):
@@ -216,7 +280,25 @@ def zipped(name):
             info.external_attr = 0o644 << 16
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, content)
-    return {"name": f"{name}.zip", "data": base64.b64encode(buffer.getvalue()).decode()}
+    return buffer.getvalue()
+
+
+# lab.py가 장마다 설치하는 파일
+CHAPTER_FILES = {
+    7: [".claude/hooks/guard.py"], 8: [".claude/hooks/json_ok.py"], 9: ["check.py", ".claude/hooks/gate.py"],
+    10: [".claude/agents/checker.md"], 11: ["journal.md"], 13: ["harness/common.py", "harness/check_hooks.py"],
+    14: ["harness/loop.py"], 15: ["exams/grade.py", "harness/evaluate.py"], 16: ["daily.sh"],
+    17: ["harness/morning.py"], 18: ["harness/research.py"],
+}
+
+
+def chapter_files():
+    files = {f"{n}/{path}": (ROOT / "assistant" / path).read_bytes() for n, paths in CHAPTER_FILES.items() for path in paths}
+    settings = json.loads((ROOT / "assistant/.claude/settings.json").read_text(encoding="utf-8"))
+    for n, hooks in ((7, ["PreToolUse"]), (8, ["PreToolUse", "PostToolUse"]), (9, list(settings["hooks"]))):
+        stage = {**settings, "hooks": {h: settings["hooks"][h] for h in hooks}}
+        files[f"{n}/.claude/settings.json"] = (json.dumps(stage, ensure_ascii=False, indent=2) + "\n").encode()
+    return files
 
 
 pages = []

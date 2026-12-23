@@ -12,4 +12,4 @@ git add -A
 git diff --cached --quiet || git commit -qm "chore: add new mail"
 python3 harness/loop.py || exit 1
 python3 ics.py export
-python3 harness/morning.py
+[ ! -f harness/morning.py ] || python3 harness/morning.py

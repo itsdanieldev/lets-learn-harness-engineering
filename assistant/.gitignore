@@ -6,3 +6,4 @@ originals/
 .env
 *.ics
 *.log
+.backup/

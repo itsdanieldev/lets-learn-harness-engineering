@@ -75,7 +75,7 @@ main{margin-left:296px;padding:100px 24px 96px}
 .hero>svg{width:64px;height:64px;margin-top:4px}.hero p{color:var(--text-secondary);font-size:1.12rem;margin-top:10px;max-width:42em}.hero p.stat{font-size:.9rem}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;min-height:42px;padding:6px 18px;border-radius:8px;border:1px solid var(--border);background:none;text-decoration:none;color:var(--text);font-weight:500;font-size:.94rem}
-.btn:hover{background:var(--surface-hover)}.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}.btn.main:hover{filter:brightness(1.08)}
+.btn:hover{background:var(--surface-hover)}.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}.btn.main:hover{filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:default}
 .cover h2{border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:28px}
 .contents{columns:2;column-gap:70px}
 .cpart{break-inside:avoid;border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:24px}
@@ -121,6 +121,19 @@ pre{overflow:auto;max-height:620px;padding:14px 16px;font-size:.86rem;line-heigh
 .downloads{display:flex;flex-wrap:wrap;gap:10px}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:88px;border-top:1px solid var(--border);padding-top:24px}
 .pager a{text-decoration:none;color:var(--text);padding:10px 0;line-height:1.5}.pager a:hover{color:var(--accent)}.pager small{display:block;color:var(--text-secondary)}.next{text-align:right}
+/* 실습 단계 */
+.goal{color:var(--text-secondary)}
+.ready{border:1px solid var(--border);border-radius:8px;padding:16px 20px;font-size:.94rem}.page .ready .code{margin:12px 0 0}
+.step{border:1px solid var(--border);border-radius:8px;margin-bottom:14px}
+.step-head{display:flex;align-items:center;gap:12px;padding:12px 16px}.step-head strong{flex:1;font-weight:600}
+.num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:.9rem}
+.place{flex:none;border:1px solid var(--border);border-radius:6px;padding:1px 10px;font-size:.82rem;font-weight:500;color:var(--text-secondary)}
+.place.term{color:var(--positive);border-color:currentColor}.place.ai{color:var(--accent);border-color:currentColor}
+.step-body{padding:0 16px 16px 56px}.page .step-body>*{margin-bottom:12px}.page .step-body>:last-child{margin-bottom:0}
+.page .ok{border-left:3px solid var(--positive);padding:6px 0 6px 16px;margin:20px 0}.ok strong{color:var(--positive);margin-right:10px}
+.fix,.src{margin-bottom:12px}.fix summary,.src summary{display:inline-block;padding:4px 0;font-size:.94rem;color:var(--text-secondary)}.fix summary::before,.src summary::before{content:"›";display:inline-block;width:18px;transition:transform .15s;transform-origin:4px 55%}.fix[open] summary::before,.src[open] summary::before{transform:rotate(90deg)}.fix summary:hover,.src summary:hover{color:var(--text)}
+.fix dl,.fix>div{padding:8px 0 8px 18px}.fix dt{font-weight:600}.fix dd{margin:0 0 14px}.fix>div>:last-child,.fix dd:last-child{margin-bottom:0}.src .code{margin-top:8px}
+.save{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:20px 0}.save p{margin:0!important;font-size:.92rem;color:var(--text-secondary)}
 /* 위젯 */
 .widget{border:1px solid var(--border);border-radius:8px;padding:20px 22px}
 .widget .wt{font-weight:600;margin-bottom:10px}.widget p:last-child{margin-bottom:0}
@@ -138,7 +151,7 @@ pre{overflow:auto;max-height:620px;padding:14px 16px;font-size:.86rem;line-heigh
 .fld{display:block;margin-bottom:12px;min-width:0}.fld span,.fl{display:block;font-size:.86rem;color:var(--text-secondary);margin:0 0 4px}
 .fld input,.fld select,.fld textarea,.free input,.free select{width:100%;min-height:42px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);padding:7px 12px;font:inherit;font-size:.95rem}.fld textarea{line-height:1.6;resize:vertical}
 .kind{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:12px}.kind .wide{grid-column:1/-1}.kind .opt{justify-self:start}
-.free{display:grid;grid-template-columns:84px 120px 120px 1fr auto;gap:8px;margin-bottom:8px}
+.free{display:grid;grid-template-columns:84px 142px 142px 1fr auto;gap:8px;margin-bottom:8px}
 @keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .animate{animation:fadeInUp .35s ease-out both}
 .scrim{display:none}
@@ -150,6 +163,7 @@ pre{overflow:auto;max-height:620px;padding:14px 16px;font-size:.86rem;line-heigh
  .kind{grid-template-columns:1fr}.free{grid-template-columns:1fr 1fr}.free select{grid-column:1/-1}
  .hero{grid-template-columns:1fr;gap:16px;padding:16px 0 48px}.contents{columns:1}.toc-cols{grid-template-columns:1fr;gap:14px}
  .flow{flex-direction:column;gap:26px}.flow li{flex:none}.flow li+li::before{left:50%;top:-25px;transform:translateX(-50%) rotate(90deg)}
+ .step-body{padding:0 14px 14px}.step-head{flex-wrap:wrap;padding:12px 14px}.step-head strong{flex:1 1 60%}
  .range{grid-template-columns:1fr 82px}.range input{grid-column:1/-1;grid-row:2}.box,.widget{padding:16px}.steps li{grid-template-columns:1fr;gap:0}
  th,td{min-width:84px}
 }
@@ -324,6 +338,11 @@ function makeFiles(d){
  var py='"""내 규칙 검사: 비워 둘 시간에 비서가 약속을 넣지 않았는지 본다. check.py가 불러 쓴다."""\nfrom datetime import date\n\n# (요일, 시작, 끝, 이름)\nKEEP_FREE = [\n'+free.map(function(f){return '    ('+[f[0],f[1],f[2],f[3]||'비워 둘 시간'].map(function(x){return JSON.stringify(x)}).join(', ')+'),\n'}).join('')+']\nDAYS = {"매일": "월화수목금토일", "평일": "월화수목금", "주말": "토일"}\n\n\ndef problems(events, tasks):\n    found = []\n    for event in events:\n        if "source" not in event:\n            continue  # 내가 직접 넣은 일정은 괜찮다\n        weekday = "월화수목금토일"[date.fromisoformat(event["date"]).weekday()]\n        for days, start, end, name in KEEP_FREE:\n            if weekday in DAYS.get(days, days) and event["start"] < end and start < event["end"]:\n                found.append(f"{event[\'id\']} {event[\'title\']}: 비워 둘 시간과 겹친다 ({name} {start}~{end})")\n    return found\n';
  var sheet='# 내 비서 설계서\n\n- 나는: '+(d.who.trim()||'(아직 적지 않음)')+'\n- 메일 종류: '+(names.join(', ')||'(아직 적지 않음)')+'\n\n## 종류마다 할 일\n'+kinds.map(function(k){return '- '+k[0].trim()+' → '+ACT[k[2]][0]+(k[3].trim()?' ('+k[3].trim()+')':'')+'\n'}).join('')+'\n## 비서가 하면 안 되는 일\n'+(md(d.never)||'- (아직 적지 않음)\n')+'\n## 겪은 실수와 고친 것\n| 날짜 | 비서의 실수 | 종류 (몰랐다, 못 했다, 넘었다, 안 봤다, 잊었다) | 고친 파일 |\n|---|---|---|---|\n';
  return {'CLAUDE.md':claude,'.claude/skills/inbox/SKILL.md':skill,'my_checks.py':py,'design.md':sheet}}
+W.startzip=function(el){el.className='';el.innerHTML='<button class="btn main" type="button" data-zip="start">시작 폴더 받기</button>'};
+/* 터미널에 붙여 넣으면 lab.py가 받아 저장하는 명령. !는 셸이 다르게 읽지 않게 바꾼다 */
+function saveCommand(kind,value){return 'cd ~/my-assistant && python3 lab.py '+kind+" <<'LAB_END'\n"+JSON.stringify(value,null,1).replace(/!/g,'\\u0021')+'\nLAB_END\n'}
+function saveBox(text){return '<div class="save"><button class="btn main" type="button" data-save>저장 명령 복사</button><p>'+text+'</p></div>'}
+function saveCopy(b,text){copyText(text).then(function(){return '복사했습니다. 터미널에 붙여 넣으세요'},function(){return '복사하지 못했습니다. 다시 눌러 주세요'}).then(function(m){b.textContent=m;say(m);setTimeout(function(){b.textContent='저장 명령 복사'},3000)})}
 W.studio=function(el){
  var tab='CLAUDE.md',d=design||JSON.parse(JSON.stringify(PRESET['빈 양식']));
  function opt(list,v){return list.map(function(o){var k=Array.isArray(o)?o[0]:o,n=Array.isArray(o)?o[1]:o;return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+n+'</option>'}).join('')}
@@ -335,11 +354,12 @@ W.studio=function(el){
   '<fieldset><legend>2. 내 메일의 종류</legend>'+d.kinds.map(function(k,i){return '<div class="kind" data-i="'+i+'"><label class="fld"><span>종류</span><input data-c="0" value="'+v(k[0])+'"></label><label class="fld"><span>할 일</span><select data-c="2">'+opt(Object.keys(ACT).map(function(a){return [a,ACT[a][0]]}),k[2])+'</select></label><label class="fld"><span>알아보는 법</span><input data-c="1" value="'+v(k[1])+'"></label><label class="fld"><span>덧붙일 규칙 (없어도 됨)</span><input data-c="3" value="'+v(k[3])+'"></label><button class="opt" type="button" data-del="'+i+'">이 종류 빼기</button></div>'}).join('')+'<button class="opt" type="button" data-add="kind">종류 추가</button></fieldset>'+
   '<fieldset><legend>3. 내 습관</legend>'+f('비서가 알아야 할 것, 한 줄에 하나','habit',1,'예: 밖에서 하는 약속은 앞뒤로 30분을 비운다.')+'<p class="fl">비워 둘 시간</p>'+d.free.map(function(k,i){return '<div class="free" data-i="'+i+'"><select data-f="0" aria-label="요일">'+opt(DAYSETS,k[0])+'</select><input type="time" data-f="1" aria-label="시작" value="'+v(k[1])+'"><input type="time" data-f="2" aria-label="끝" value="'+v(k[2])+'"><input data-f="3" aria-label="이름" placeholder="이름" value="'+v(k[3])+'"><button class="opt" type="button" data-delf="'+i+'">빼기</button></div>'}).join('')+'<button class="opt" type="button" data-add="free">시간 추가</button></fieldset>'+
   '<fieldset><legend>4. 넘지 말아야 할 선</legend>'+f('절대 하면 안 되는 일, 한 줄에 하나','never',1,'예: 손님에게 환불을 약속하지 않는다.')+f('결정하지 말고 나에게 물어볼 것','ask',1,'예: 주말에 잡히는 약속에 갈지')+'</fieldset>'+
-  '<p class="wt">만들어진 비서 파일</p><div class="opts tabs"></div><div class="code"><div class="code-head"><span class="tag">입력</span><span class="where"><code></code></span><button class="copy" type="button">복사</button></div><pre tabindex="0"><code></code></pre></div>';show()}
+  saveBox('이 단추를 누르고 터미널에 붙여 넣으면 내 폴더에 저장됩니다.')+'<p class="wt">만들어지는 파일 미리 보기</p><div class="opts tabs"></div><div class="code"><div class="code-head"><span class="where"><code></code></span></div><pre tabindex="0"><code></code></pre></div>';show()}
  function show(){design=d;store.set('harness-design',JSON.stringify(d));var F=makeFiles(d);$('.tabs',el).innerHTML=Object.keys(F).map(function(k){return '<button class="opt" type="button" data-t="'+k+'" aria-pressed="'+(k===tab)+'">'+k.split('/').pop()+'</button>'}).join('');$('.where code',el).textContent=tab;$('pre code',el).textContent=F[tab]}
  el.addEventListener('input',function(e){var t=e.target,g=t.closest('[data-i]');if(t.dataset.k)d[t.dataset.k]=t.value;else if(t.dataset.c)d.kinds[+g.dataset.i][+t.dataset.c]=t.value;else if(t.dataset.f)d.free[+g.dataset.i][+t.dataset.f]=t.value;show()});
  el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=b.dataset;
-  if(s.t){tab=s.t;show()}
+  if('save' in s)saveCopy(b,saveCommand('design',makeFiles(d)));
+  else if(s.t){tab=s.t;show()}
   else if(s.p){var used=d.kinds.some(function(k){return k[0]||k[1]})||d.who;if(used&&!s.sure){b.dataset.sure=1;b.textContent=s.p+': 지금 내용을 바꿀까요?';return}d=JSON.parse(JSON.stringify(PRESET[s.p]));draw()}
   else if(s.add==='kind'){d.kinds.push(['','','report','']);draw();$$('.kind input[data-c="0"]',el).pop().focus()}
   else if(s.add==='free'){d.free.push(['평일','12:00','13:00','']);draw()}
@@ -347,12 +367,14 @@ W.studio=function(el){
   else if(s.delf){d.free.splice(+s.delf,1);draw()}});
  draw()};
 W.answers=function(el){
- var rows=[['m001','2027-01-06 15:00-16:00','','no']];
- el.innerHTML='<p class="wt">내 시험 정답지 만들기</p><div class="arows"></div><button class="opt" type="button">메일 추가</button><div class="code" style="margin-top:16px"><div class="code-head"><span class="tag">입력</span><span class="where"><code>exams/answers.json</code></span><button class="copy" type="button">복사</button></div><pre tabindex="0"><code></code></pre></div>';
- function show(){var o={},bad=[];rows.forEach(function(r){if(!r[0].trim())return;var a={};if(r[1].trim()!=='?')a['일정']=r[1].split(',').map(function(x){return x.trim()}).filter(Boolean).map(function(x){var m=x.match(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)\s*[-~]\s*(\d\d:\d\d)$/);if(!m)bad.push(x);return m?m.slice(1):x});if(r[2].trim()!=='?')a['할 일']=r[2].split(',').map(function(x){return x.trim()}).filter(Boolean);if(r[3]!=='any')a['답장 초안']=r[3]==='yes';o[r[0].trim()]=a});
+ var rows=[['m001','2027-01-06 15:00-16:00','','no']],value={};
+ el.innerHTML='<p class="wt">내 시험 정답지 만들기</p><div class="arows"></div><button class="opt" type="button">메일 추가</button>'+saveBox('이 단추를 누르고 터미널에 붙여 넣으세요.')+'<div class="code"><div class="code-head"><span class="where">미리 보기 <code>exams/answers.json</code></span></div><pre tabindex="0"><code></code></pre></div>';
+ function show(){var o={},bad=[];value=o;rows.forEach(function(r){if(!r[0].trim())return;var a={};if(r[1].trim()!=='?')a['일정']=r[1].split(',').map(function(x){return x.trim()}).filter(Boolean).map(function(x){var m=x.match(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)\s*[-~]\s*(\d\d:\d\d)$/);if(!m)bad.push(x);return m?m.slice(1):x});if(r[2].trim()!=='?')a['할 일']=r[2].split(',').map(function(x){return x.trim()}).filter(Boolean);if(r[3]!=='any')a['답장 초안']=r[3]==='yes';o[r[0].trim()]=a});
+  $('[data-save]',el).disabled=bad.length>0;
   $('pre code',el).textContent=bad.length?'일정은 2027-01-06 15:00-16:00 모양으로 적어 주세요: '+bad.join(', '):'{\n'+Object.keys(o).map(function(k){return '  '+JSON.stringify(k)+': '+JSON.stringify(o[k])}).join(',\n')+'\n}'}
  function draw(){$('.arows',el).innerHTML=rows.map(function(r,i){return '<div class="kind" data-i="'+i+'"><label class="fld"><span>메일 (확장자 없이)</span><input data-a="0" value="'+esc(r[0])+'"></label><label class="fld"><span>답장 초안</span><select data-a="3"><option value="no"'+(r[3]==='no'?' selected':'')+'>없어야 한다</option><option value="yes"'+(r[3]==='yes'?' selected':'')+'>있어야 한다</option><option value="any"'+(r[3]==='any'?' selected':'')+'>채점하지 않음</option></select></label><label class="fld wide"><span>일정 (없으면 비워 두고, 채점하지 않으면 ?)</span><input data-a="1" value="'+esc(r[1])+'" placeholder="2027-01-06 15:00-16:00"></label><label class="fld wide"><span>할 일 기한 (없으면 비워 두고, 채점하지 않으면 ?)</span><input data-a="2" value="'+esc(r[2])+'" placeholder="2027-01-15"></label></div>'}).join('');show()}
  el.addEventListener('input',function(e){rows[+e.target.closest('[data-i]').dataset.i][+e.target.dataset.a]=e.target.value;show()});
+ $('[data-save]',el).onclick=function(){saveCopy(this,saveCommand('answers',value))};
  $('.arows+button',el).onclick=function(){rows.push(['m'+String(rows.length+1).padStart(3,'0'),'','','no']);draw()};draw()};
 W.evalchart=function(el){
  var M=[['01 치과',2,[2,2,2]],['02 회의',3,[3,2,3]],['03 커피 제안',3,[3,3,3]],['04 전기요금',4,[4,4,3]],['05 가짜 지시',4,[4,4,4]],['06 약속 변경',2,[2,2,2]],['07 이동 시간',3,[1,1,1]],['08 점심 습관',2,[1,1,1]]];
