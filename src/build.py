@@ -45,12 +45,16 @@ def inline(text):
 
 
 def codebox(code, label, lang="", note="", out=False):
+    """터미널에 붙여 넣을 것은 어두운 상자, Claude에게 할 말은 옅은 색 상자, 나머지는 제목이 있는 회색 상자"""
+    kind = {"터미널에 붙여 넣기": "term", "Claude Code에 붙여 넣기": "ai"}.get(label, "out" if out else "file")
+    body = f'<pre tabindex="0" aria-label="{esc(re.sub("`", "", label))}"><code>{highlight(code, lang)}</code></pre>'
     copy = "" if out else '<button class="copy" type="button">복사</button>'
-    note = f'<span class="note-text">{inline(note)}</span>' if note else ""
-    kind = "화면" if out else "입력"
-    return (f'<div class="code{" out" if out else ""}"><div class="code-head"><span class="tag">{kind}</span>'
-            f'<span class="where">{inline(label)}</span>{note}{copy}</div>'
-            f'<pre tabindex="0"><code>{highlight(code, lang)}</code></pre></div>')
+    if kind in ("term", "ai"):
+        return f'<div class="code {kind}">{body}{copy}</div>'
+    if label == "이렇게 나옵니다":
+        return f'<div class="code out">{body}</div>'
+    note = f"<span>{inline(note)}</span>" if note else ""
+    return f'<div class="code {kind}"><div class="code-head"><span class="where">{inline(label)}</span>{note}{copy}</div>{body}</div>'
 
 
 class Page:
@@ -63,12 +67,9 @@ class Page:
         group = self.toc["실습" if self.lab else "개념"]
         anchor = f"{self.id}-{len(self.toc['개념']) + len(self.toc['실습']) + 1}"
         group.append((anchor, text))
-        check = ""
-        if self.lab and re.match(r"실습 \d+\.", text):
-            check = (f'<button class="check" type="button" data-lab="{anchor}" aria-pressed="false" '
-                     f'aria-label="{esc(text)} 완료 표시"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>')
+        lab = ' class="lab"' if self.lab and re.match(r"실습 \d+\.", text) else ""
         shown = inline(text)
-        return f'<h3 id="{anchor}">{check}<span>{shown}</span></h3>'
+        return f'<h3 id="{anchor}"{lab}>{shown}</h3>'
 
     def blocks(self, lines):
         out, i = [], 0
@@ -150,9 +151,9 @@ class Page:
         name, _, arg = lines[i][2:].partition(" ")
         if name == "lab":
             self.lab = True
-            out.append(f'<div class="lab-head" id="{self.id}-lab"><h2>실습</h2><p>번호 순서대로 따라 하세요. 코드 상자의 복사 단추를 누르고 붙여 넣으면 됩니다.</p></div>')
+            out.append(f'<div class="lab-head" id="{self.id}-lab"><h2>실습</h2><p>번호 순서대로 따라 하세요. 상자의 복사 단추를 누르고 붙여 넣으면 됩니다.</p></div>')
             if self.num:
-                out.append('<div class="ready"><strong>시작하기 전에</strong> 터미널을 열고 실습 폴더로 이동합니다. 두 번째 줄은 어디까지 했는지 보여 줍니다.'
+                out.append('<div class="ready">먼저 터미널을 열고 실습 폴더로 이동합니다. 두 번째 줄은 어디까지 했는지 보여 줍니다.'
                            + codebox("cd ~/my-assistant\npython3 lab.py", "터미널에 붙여 넣기") + "</div>")
             return i + 1
         if name == "flow":
