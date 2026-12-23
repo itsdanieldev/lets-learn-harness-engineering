@@ -50,6 +50,17 @@
 | `.claude/skills/이름/SKILL.md` | 스킬 |
 | `.claude/agents/이름.md` | 서브에이전트 |
 
+### 실습 도우미
+| 명령 | 하는 일 |
+|---|---|
+| `python3 lab.py` | 어디까지 했는지와 다음에 할 일 보기 |
+| `python3 lab.py 7` | 7장 파일 설치 |
+| `python3 lab.py check 7` | 7장을 제대로 했는지 확인 |
+| `python3 lab.py save` | 지금 상태 저장 (Git 커밋) |
+| `python3 lab.py undo` | 저장하지 않은 비서의 결과 되돌리기 |
+| `python3 lab.py paste` | 메일 한 통 붙여 넣기 |
+| `python3 lab.py event "2027-01-06 10:00-12:00 회의"` | 내 일정 하나 넣기 |
+
 ### 자주 쓰는 명령
 | Claude Code 안에서 | 하는 일 |
 |---|---|

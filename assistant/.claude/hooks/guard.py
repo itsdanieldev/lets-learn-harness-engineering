@@ -6,7 +6,8 @@ import sys
 from pathlib import Path
 
 PROTECTED = ("inbox/", ".claude/", "harness/", "exams/", "originals/", "CLAUDE.md", "design.md",
-             "check.py", "my_checks.py", "mail.py", "ics.py", "schedule.py", "daily.sh", "queue.json")
+             "check.py", "my_checks.py", "mail.py", "ics.py", "schedule.py", "daily.sh", "queue.json",
+             "lab.py", "parts.zip", ".design.json", ".backup/")
 DANGEROUS = [
     (r"\brm\s+-\w*r", "폴더를 통째로 지우는 명령"),
     (r"\bgit\s+(push|reset\s+--hard)\b", "되돌리기 어려운 Git 명령"),
